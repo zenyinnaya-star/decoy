@@ -1,0 +1,16 @@
+name = "decoy-cloud"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+# Where the confirm links point. Change to your own domain once you have one.
+PUBLIC_URL = "https://decoy-cloud.YOUR-SUBDOMAIN.workers.dev"
+MAIL_FROM = "Decoy <alerts@YOUR-DOMAIN>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "decoy"
+database_id = "d14a589c-ab0d-4c97-9988-3c2ff144705a"
+migrations_dir = "migrations"
+
+# Secrets (set with `wrangler secret put`): SALT, RESEND_API_KEY
