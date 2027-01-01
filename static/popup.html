@@ -7,13 +7,14 @@
 </head>
 <body data-level="scan">
   <header class="top">
-    <svg id="logo" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 4.7-3.3 8.3-8 10.3-4.7-2-8-5.6-8-10.3V5.5z" fill="currentColor"/><circle cx="12" cy="12" r="4.2" fill="#0f1218"/><circle cx="13.6" cy="10.4" r="1.3" fill="currentColor"/></svg>
-    <h1>Decoy</h1>
+    <span class="dot" aria-hidden="true"></span>
+    <h1>decoy</h1>
     <span id="autopill" class="pill"><i></i><span id="autotext">Auto-scan on</span></span>
     <button id="gear" class="icon" aria-label="More protection and settings">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
     </button>
   </header>
+  <main id="pane-scan">
 
   <section class="site">
     <div id="tile" class="tile">·</div>
@@ -113,6 +114,39 @@
     <p class="foot" id="fileaccess"></p>
     <button id="fileaccessbtn" class="btn" hidden>Open Decoy's extension settings</button>
 
+    <div class="sec">If you already typed something</div>
+    <button id="rec" class="btn">Recovery checklist…</button>
+    <div id="recbox" hidden>
+      <div id="recpick"></div>
+      <ol id="recout"></ol>
+      <button id="recremind" class="btn">Remind me tomorrow</button>
+    </div>
+  </details>
+
+  <p class="foot end">Decoy never submits a form for you. Cards use the 4242 test number.</p>
+  <p class="foot end" id="ver"></p>
+  </main>
+
+  <main id="pane-activity" hidden>
+    <h2 class="pagetitle">Your record</h2>
+    <div class="stats">
+      <div class="stat"><b id="st-checked">0</b><span>Pages checked</span></div>
+      <div class="stat"><b id="st-risky">0</b><span>Risky found</span></div>
+      <div class="stat"><b id="st-safe">0</b><span>Looked fine</span></div>
+    </div>
+    <section class="card">
+      <div class="cardhead"><b>This week</b><span>pages checked per day</span></div>
+      <div id="bars" class="bars" role="img" aria-label="Pages checked per day this week"></div>
+    </section>
+    <h2 class="cap">History</h2>
+    <ul id="hist"></ul>
+    <p id="histempty" class="foot" hidden>Nothing yet. Open Decoy on a page and it shows up here. Stored only in this browser.</p>
+    <button id="histclear" class="link">Clear history</button>
+  </main>
+
+  <main id="pane-family" hidden>
+    <h2 class="pagetitle">Family Guard</h2>
+    <p class="lead">When someone you look after lands on something risky, you hear about it first.</p>
     <div class="sec">Protect each other (optional)</div>
     <p class="foot" style="margin-top:0">Needs your own Decoy cloud. Nothing here is on until you turn it on.</p>
     <input id="cloudurl" class="in" type="url" placeholder="https://decoy-cloud.your-name.workers.dev" aria-label="Decoy cloud address">
@@ -132,17 +166,24 @@
       <p class="foot" id="gmsg"></p>
     </div>
 
-    <div class="sec">If you already typed something</div>
-    <button id="rec" class="btn">Recovery checklist…</button>
-    <div id="recbox" hidden>
-      <div id="recpick"></div>
-      <ol id="recout"></ol>
-      <button id="recremind" class="btn">Remind me tomorrow</button>
-    </div>
-  </details>
+  </main>
 
-  <p class="foot end">Decoy never submits a form for you. Cards use the 4242 test number.</p>
-  <p class="foot end" id="ver"></p>
+  <nav class="tabbar" aria-label="Decoy sections">
+    <button data-tab="scan" aria-selected="true">Scan</button>
+    <button data-tab="activity" aria-selected="false">Activity</button>
+    <button data-tab="family" aria-selected="false">Family</button>
+  </nav>
+
+  <div id="splash" hidden>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="hills" aria-hidden="true"></div>
+    <div class="splashtext">
+      <div class="wordmark">decoy</div>
+      <p>Scan the link.<br>Feed the scammer a fake.</p>
+      <button id="splashgo" class="btn pri">Get started</button>
+      <small>Your real details never leave this browser.</small>
+    </div>
+  </div>
 
   <script src="popup.js"></script>
 </body>

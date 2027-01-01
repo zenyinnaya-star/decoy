@@ -75,6 +75,7 @@ function setTile(letter) {
 function render(res) {
   const r = computeScore(res.flags, { trustKind: res.trustKind });
   pageScore = r.score;
+  recordHistory((res.domain || $("host").textContent || "").replace(/^www\./, ""), r.score);
   document.body.dataset.level = levelKey(r.score);
   $("score").textContent = r.score;
   $("arc").setAttribute("stroke-dasharray", `${(r.score / 100) * ARC} ${ARC}`);
@@ -449,3 +450,68 @@ $("secbtn").onclick = async () => {
   } catch { box.hidden = true; btn.textContent = "Can't check this page"; }
   btn.disabled = false;
 };
+
+
+// ---- tabs, splash, activity (Figma redesign) ----------------------------------------------------
+const store = { get: (k) => chrome.storage.local.get(k).then((o) => o[k]), set: (k, v) => chrome.storage.local.set({ [k]: v }) };
+const HIST_MAX = 60;
+const DAY = 86400000;
+
+async function recordHistory(host, score) {
+  if (!host || host === "·" || host === "…") return;
+  try {
+    const list = (await store.get("history")) || [];
+    const last = list[0];
+    if (last && last.host === host && Date.now() - last.ts < 60000) { last.score = score; last.ts = Date.now(); }
+    else list.unshift({ host, score, ts: Date.now() });
+    await store.set("history", list.slice(0, HIST_MAX));
+  } catch {}
+}
+
+const when = (ts) => {
+  const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / DAY);
+  return d <= 0 ? "Today" : d === 1 ? "Yesterday" : new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+};
+
+async function renderActivity() {
+  const list = (await store.get("history")) || [];
+  $("st-checked").textContent = list.length;
+  $("st-risky").textContent = list.filter((h) => h.score >= 45).length;
+  $("st-safe").textContent = list.filter((h) => h.score < 20).length;
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (6 - i)); return d.getTime(); });
+  const counts = days.map((d) => list.filter((h) => h.ts >= d && h.ts < d + DAY).length);
+  const max = Math.max(1, ...counts);
+  const bars = $("bars"); bars.replaceChildren();
+  days.forEach((d, i) => {
+    const col = document.createElement("div");
+    if (i === 6) col.className = "today";
+    const bar = document.createElement("i"); bar.style.height = Math.max(6, (counts[i] / max) * 60) + "px"; bar.title = counts[i] + " checked";
+    col.append(bar, document.createTextNode(new Date(d).toLocaleDateString(undefined, { weekday: "narrow" })));
+    bars.append(col);
+  });
+  const ul = $("hist"); ul.replaceChildren();
+  for (const h of list.slice(0, 20)) {
+    const li = document.createElement("li"); li.className = h.score >= 45 ? "risky" : h.score >= 20 ? "mid" : "";
+    const sc = document.createElement("span"); sc.className = "sc"; sc.textContent = h.score;
+    const tx = document.createElement("span"); tx.className = "tx";
+    const b = document.createElement("b"); b.textContent = h.host; // textContent only: hosts come from pages
+    const s = document.createElement("small"); s.textContent = `${levelKey(h.score) === "ok" ? "Looked fine" : levelKey(h.score) === "a-bit-off" ? "A bit off" : levelKey(h.score) === "sketchy" ? "Sketchy" : "Likely scam"} \u00b7 ${when(h.ts)}`;
+    tx.append(b, s); li.append(sc, tx); ul.append(li);
+  }
+  $("histempty").hidden = list.length > 0;
+  $("histclear").hidden = list.length === 0;
+}
+$("histclear").onclick = async () => { await store.set("history", []); renderActivity(); };
+
+function showTab(name) {
+  for (const p of ["scan", "activity", "family"]) $("pane-" + p).hidden = p !== name;
+  document.querySelectorAll(".tabbar button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  if (name === "activity") renderActivity();
+}
+document.querySelectorAll(".tabbar button").forEach((b) => { b.onclick = () => showTab(b.dataset.tab); });
+
+// Splash: first open only.
+(async () => {
+  try { if (!(await store.get("splashSeen"))) $("splash").hidden = false; } catch {}
+})();
+$("splashgo").onclick = () => { $("splash").hidden = true; store.set("splashSeen", true).catch(() => {}); };
