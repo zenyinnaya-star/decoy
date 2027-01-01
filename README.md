@@ -2,6 +2,15 @@
 
 Browser extension: fills forms with fake data, scores a page for scam signals (0-100), and **tests where a form really sends your details**.
 
+<p align="center">
+  <img src="docs/screenshots/decoy-splash.png" width="240" alt="Decoy splash screen">
+  <img src="docs/screenshots/decoy-activity.png" width="240" alt="Activity tab with weekly chart and history">
+  <img src="docs/screenshots/decoy-family.png" width="240" alt="Family tab">
+</p>
+<p align="center"><sub>Splash, Activity and Family tabs. Activity shows demo history. Real history stays in your browser and can be cleared.</sub></p>
+
+The popup has three tabs: **Scan** (score, fake fill, dummy test), **Activity** (pages checked, risky pages found, last 7 days, history) and **Family** (optional trusted-people alerts, needs your own Decoy cloud).
+
 ## Install (no build needed)
 `chrome://extensions` -> Developer mode -> **Load unpacked** -> pick the `dist/` folder. Reload open tabs once.
 
@@ -19,7 +28,7 @@ Browser extension: fills forms with fake data, scores a page for scam signals (0
 ```
 npm install
 npm run build     # src/ + static/ -> dist/
-npm test          # 109 unit tests: scam domains caught, legit left alone, page fixtures, watcher/verdict logic
+npm test          # 138 unit tests: scam domains caught, legit left alone, page fixtures, watcher/verdict logic
 npm run e2e       # builds, loads dist/ in real Chromium, runs the dummy test against 4 pretend sites
 npm run sweep     # false-positive sweep over ~360k real sites (needs data/crux.csv.gz)
 ```

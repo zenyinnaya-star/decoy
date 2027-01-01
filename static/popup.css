@@ -206,12 +206,11 @@ textarea { display: block; width: 100%; background: var(--bg); color: var(--fg);
 .tabbar button { flex: 1; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--mute); font: 600 15px "Inter", sans-serif; cursor: pointer; }
 .tabbar button[aria-selected="true"] { background: var(--card); color: var(--fg); }
 
-#splash { position: fixed; inset: 0; z-index: 20; background: linear-gradient(#06100f 0%, #0b2a2a 45%, #06100f 100%); overflow: hidden; display: block; }
-#splash .moon { position: absolute; left: 50%; top: 60px; width: 118px; height: 118px; margin-left: -59px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 80px 20px #c8ff3e66; }
-#splash .hills { position: absolute; left: -10%; right: -10%; top: 190px; height: 210px; -webkit-mask-image: linear-gradient(#000 55%, transparent);mask-image: linear-gradient(#000 55%, transparent); background: radial-gradient(60% 100% at 55% 100%, #1d6b66 0%, #0f3f45 55%, transparent 56%), radial-gradient(50% 80% at 15% 100%, #0d3a40 0%, transparent 60%); opacity: .9; }
+#splash { position: fixed; inset: 0; z-index: 20; background: #050a0b; overflow: hidden; display: block; }
+#splash .art { position: absolute; inset: 0; background: url(splash-art.jpg) center bottom / cover no-repeat; }
 #splash .splashtext { position: absolute; left: 20px; right: 20px; bottom: 22px; text-align: center; }
 .wordmark { font: 700 44px/1 var(--head); letter-spacing: -.04em; color: var(--fg); }
 #splash p { margin: 10px 0 18px; font-size: 16px; line-height: 1.4; }
 #splash .btn { width: 100%; height: 54px; font-size: 16px; }
 #splash small { display: block; margin-top: 12px; color: var(--mute); font-size: 12px; }
-@media (prefers-reduced-motion: no-preference) { #splash .moon { animation: glow 3s ease-in-out infinite alternate; } @keyframes glow { to { box-shadow: 0 0 100px 28px #c8ff3e80; } } }
+@media (prefers-reduced-motion: no-preference) { 
